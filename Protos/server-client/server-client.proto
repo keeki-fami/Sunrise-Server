@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package sunrise.server_client;
+
+import "common/error.proto";
+import "common/type.proto";
+import "google/protobuf/empty.proto";
+
+service ServerClient {
+	rpc SetTimer (SetTimerRequest) returns (SetTimerResponse);
+	rpc OpenCurtain (google.protobuf.Empty) returns (OpenCurtainResponse);
+	rpc CloseCurtain (google.protobuf.Empty) returns (CloseCurtainResponse);
+	rpc GetBattery (google.protobuf.Empty) returns (GetBatteryResponse);
+	rpc NextTimer (google.protobuf.Empty) returns (NextTimerResponse);
+	rpc GetTimer (google.protobuf.Empty) returns (GetTimerResponse);
+}
+
+message SetTimerRequest {
+	repeated sunrise.type.SingleTimer timerData = 1;
+}
+message SetTimerResponse {
+	sunrise.error.SunriseError code = 1;
+}
+
+message OpenCurtainResponse {
+	sunrise.error.SunriseError code = 1;
+}
+message CloseCurtainResponse {
+	sunrise.error.SunriseError code = 1;
+}
+message GetBatteryResponse {
+	sunrise.error.SunriseError code = 1;
+	optional string battery = 2;
+}
+message NextTimerResponse {
+	sunrise.error.SunriseError code = 1;
+	optional sunrise.type.SingleTimer timer = 2;
+}
+message GetTimerResponse {
+	sunrise.error.SunriseError code = 1;
+	repeated sunrise.type.SingleTimer timerData = 2;
+}
+
+
+/*
+*- SetTimer
+*	- 設定したタイマー情報をサーバに送信する。
+*- OpenCurtain
+*	- カーテンを開くように、サーバにリクエストを行う。もしカーテンがすでに開いている場合、エラーを返す。
+*- CloseCurtain
+*	- カーテンを閉じるように、サーバにリクエストを行う。もしカーテンがすでに閉じている場合、エラーを返す。
+*- GetBattery
+*	- 現在のバッテリー残量を取得する。
+*- NextTimer
+*	- 次の開閉時間をサーバに問い合わせる。
+*- GetTimer
+*	- サーバに保存されている曜日ごとのタイマー設定を取得する。
+*/

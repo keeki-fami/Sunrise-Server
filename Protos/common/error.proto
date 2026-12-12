@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package sunrise.error;
+
+enum ErrorCode {
+	ERRORCODE_UNSPECIFIED = 0;
+	ERRORCODE_OK = 1;
+	ERRORCODE_SERVERNOTACTIVATE = 2;
+	ERRORCODE_DEVICENOTACTIVATE = 3;
+}
+
+message SunriseError {
+	ErrorCode code = 1;
+	string description = 2;
+}

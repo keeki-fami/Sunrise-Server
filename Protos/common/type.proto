@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package sunrise.type;
+
+enum WeekDay {
+  WEEKDAY_UNSPECIFIED = 0;
+  WEEKDAY_SUNDAY = 1;
+  WEEKDAY_MONDAY = 2;
+  WEEKDAY_TUESDAY = 3;
+  WEEKDAY_WEDNESDAY = 4;
+  WEEKDAY_THURSDAY = 5;
+  WEEKDAY_FRIDAY = 6;
+  WEEKDAY_SATURDAY = 7;
+}
+
+message SingleTimer {
+	WeekDay day = 1;
+	int32 hour = 2; // 時（0〜23）
+	int32 minute = 3; // 分（0〜59）
+	bool isValid = 4; // true の場合、設定時間（hour, minute）を維持したまま、その曜日のタイマー機能をオフにする
+}
